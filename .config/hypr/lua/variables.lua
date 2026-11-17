@@ -3,7 +3,7 @@
 ---------------------
 
 return {
-	claude_cmd   = "",
+	claude_cmd   = "gtk-launch brave-fmpnliohjhemenmnlpbfagaolkdacoja-Default.desktop",
 	claude_class = "brave-fmpnliohjhemenmnlpbfagaolkdacoja-Default",
 	terminal     = "kitty",
 	fileManager  = "dolphin",

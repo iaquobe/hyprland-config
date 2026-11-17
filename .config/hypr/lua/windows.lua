@@ -60,9 +60,13 @@ hl.window_rule({
 -- evaluated once, so Lua recomputes the geometry whenever the scratchpad is
 -- shown, moves to another monitor, or monitors change.
 
+local pad = 12
 hl.window_rule({
-	name      = "claude-webapp",
-	match     = { class = "^" .. v.claude_class .. "$" },
-	workspace = "special:claude",
-	float     = true,
+    name  = "claude-webapp",
+    match = { class = "^" .. v.claude_class .. "$" },
+    float = true,
+    size  = { "monitor_w * 0.25 - " .. (pad * 4), "1080 - " .. (pad * 4) },
+    move  = { "monitor_w * 0.75 " ,       tostring(pad * 3) },
+    workspace = "special:claude silent",
 })
+

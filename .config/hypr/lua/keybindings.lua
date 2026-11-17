@@ -26,7 +26,16 @@ hl.bind(v.mainMod .. " + T", hl.dsp.exec_cmd("dms ipc call mux toggle"))
 hl.bind(v.mainMod .. " + D", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
 hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
 -- hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
-hl.bind(v.mainMod .. " + I",  hl.dsp.workspace.toggle_special("claude"))
+-- Toggle special:claude and, when it opens, focus the Claude window. Done here
+-- rather than in a workspace.special_active hook so it runs after Hyprland's own
+-- refocus on toggle.
+hl.bind(v.mainMod .. " + I", function()
+	hl.dispatch(hl.dsp.workspace.toggle_special("claude"))
+	local sws = hl.get_active_special_workspace()
+	if sws and sws.name == "special:claude" then
+		hl.dispatch(hl.dsp.focus({ window = "class:^(" .. v.claude_class .. ")$" }))
+	end
+end)
 hl.bind(v.mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("dms ipc call widget toggle claudeCodeUsage"))
 
 hl.bind(v.mainMod .. " + SHIFT + Return", function()
