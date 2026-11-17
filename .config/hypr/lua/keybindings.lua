@@ -24,9 +24,10 @@ hl.bind(v.mainMod .. " + T", hl.dsp.exec_cmd("dms ipc call mux toggle"))
 -- Default Programs 
 -- hl.bind(v.mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("dms ipc call spotlight-bar toggle"))
 hl.bind(v.mainMod .. " + D", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
-hl.bind(v.mainMod .. " + I", hl.dsp.exec_cmd("dms ipc call widget toggle claudeCodeUsage"))
 hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
 -- hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
+hl.bind(v.mainMod .. " + I",  hl.dsp.workspace.toggle_special("claude"))
+hl.bind(v.mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("dms ipc call widget toggle claudeCodeUsage"))
 
 hl.bind(v.mainMod .. " + SHIFT + Return", function()
 	for _, win in ipairs(hl.get_workspace_windows(hl.get_active_workspace())) do

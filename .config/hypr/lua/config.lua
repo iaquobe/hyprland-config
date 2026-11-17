@@ -1,6 +1,7 @@
 ------------------
 ---- MONITORS ----
 ------------------
+local v = require "lua.variables"
 
 --- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto",      scale = "1.5"})
@@ -20,6 +21,9 @@ hl.monitor({ output = "",      mode = "preferred", position = "auto-left", scale
 --   hl.exec_cmd("swaybg -i ~/.config/hypr/wallpapers/Tranquility.png")
 --   hl.exec_cmd("lxpolkit")
 -- end)
+hl.on("hyprland.start", function()
+    hl.exec_cmd("[workspace special:claude silent] " .. v.claude_cmd)
+end)
 
 
 -------------------------------
