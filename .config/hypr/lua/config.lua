@@ -23,6 +23,7 @@ hl.monitor({ output = "",      mode = "preferred", position = "auto-left", scale
 -- end)
 hl.on("hyprland.start", function()
     hl.exec_cmd("[workspace special:claude silent] " .. v.claude_cmd)
+    hl.exec_cmd("[workspace special:special silent] " .. v.music_cmd)
 end)
 
 

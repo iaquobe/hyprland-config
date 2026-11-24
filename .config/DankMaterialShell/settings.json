@@ -322,7 +322,7 @@
           "workspaceIndicatorCompact": true,
           "workspaceIndicatorRoundness": -1,
           "showOccupiedWorkspacesOnly": false,
-          "showSpecialWorkspaces": false
+          "showSpecialWorkspaces": true
         },
         {
           "id": "runningApps",
@@ -502,6 +502,9 @@
     },
     "dms_qr_generator": {
       "trigger": "qrg"
+    },
+    "dms_settings": {
+      "enabled": true
     }
   },
   "launcherPluginVisibility": {
@@ -902,5 +905,26 @@
       }
     }
   ],
-  "lockBeforeSuspend": true
+  "lockBeforeSuspend": true,
+  "workspaceNameIcons": {
+    "magic": {
+      "type": "icon",
+      "value": "music_note"
+    },
+    "claude": {
+      "type": "icon",
+      "value": "auto_awesome"
+    },
+    "special": {
+      "type": "icon",
+      "value": "music_note"
+    }
+  },
+  "iconThemePerMode": true,
+  "iconThemeDark": "Gruvbox-Plus-Dark",
+  "iconThemeLight": "Gruvbox-Plus-Light",
+  "appLauncherGridColumns": 8,
+  "appDrawerSectionViewModes": {
+    "apps": "list"
+  }
 }

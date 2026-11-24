@@ -82,6 +82,30 @@ alias z='zathura'
 alias lgit='lazygit'
 alias claude='srt claude'
 
+t() {
+	local path_arg name
+
+	case $# in
+		1) path_arg=$1; name=$1 ;;
+		2) path_arg=$1; name=$2 ;;
+		*) print -u2 "usage: myfunc <path> [name]"; return 1 ;;
+	esac
+
+  cd $path_arg || return
+  if tmux has-session -t $name 2>/dev/null; then
+    exec tmux attach -t $name
+  fi
+  tmux new-session -d -s $name -n nvim 'nvim'
+  tmux new-window  -t $name -n lgit   'lazygit'
+  tmux new-window  -t $name -n claude 'claude'
+  tmux new-window  -t $name -n zsh
+  tmux select-window -t $name:nvim
+  exec tmux attach -t $name
+}
+
+alias tw="t fluxcom work"
+alias tm="t thesis master"
+
 # Shell integrations
 eval "$(fzf --zsh)"
 
@@ -98,13 +122,9 @@ export PATH="/home/iaquobe/.pixi/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
 export PATH=/home/iaquobe/.opencode/bin:$PATH
 
-
-eval "$(zoxide init --cmd cd zsh)"
-. "/home/iaquobe/.deno/env"
-
-
-
 KEYCHAIN_KEYS=(
     ~/.ssh/id_ed25519
 )
+.  "/home/iaquobe/.deno/env"
 eval "$(keychain add --noask --quiet --eval "${KEYCHAIN_KEYS[@]}")"
+eval "$(zoxide init --cmd cd zsh)"

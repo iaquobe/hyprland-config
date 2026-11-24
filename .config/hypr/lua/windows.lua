@@ -55,7 +55,8 @@ hl.window_rule({
 ------------------------
 ---- CLAUDE SIDEBAR ----
 ------------------------
--- Claude floats on special:claude, pinned to the LEFT quarter of whatever
+-- Claude spawns hidden on special:claude; SUPER+I (keybindings.lua) toggles it
+-- as a pinned overlay. Placed on the RIGHT quarter of whatever
 -- monitor shows it, at full height. Window-rule size/move expressions are only
 -- evaluated once, so Lua recomputes the geometry whenever the scratchpad is
 -- shown, moves to another monitor, or monitors change.

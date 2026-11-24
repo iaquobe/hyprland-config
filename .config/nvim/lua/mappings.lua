@@ -74,3 +74,18 @@ map("n", "<leader>dn", '<cmd> DapStepOver <CR>', { desc="debug step over"})
 
 
 map("n", "<leader>ca", '<cmd>lua vim.lsp.buf.code_action()<CR>', { desc = "LSP: Code Action" })
+
+
+-- Cycle the first checkbox on the line: [ ] -> [-] -> [x] -> [ ]
+local next_state = { [" "] = "-", ["-"] = "x", ["x"] = " ", ["X"] = " " }
+
+local function cycle_checkbox()
+  local line = vim.api.nvim_get_current_line()
+  local s, e, state = line:find("%[([ %-xX])%]")
+  if not s then
+    return
+  end
+  vim.api.nvim_set_current_line(line:sub(1, s) .. next_state[state] .. line:sub(e))
+end
+
+vim.keymap.set("n", "<Space><Space>", cycle_checkbox, { desc = "Cycle checkbox" })

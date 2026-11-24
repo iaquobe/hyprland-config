@@ -26,14 +26,32 @@ hl.bind(v.mainMod .. " + T", hl.dsp.exec_cmd("dms ipc call mux toggle"))
 hl.bind(v.mainMod .. " + D", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
 hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
 -- hl.bind(v.mainMod .. " + Return", hl.dsp.exec_cmd(v.terminal))
--- Toggle special:claude and, when it opens, focus the Claude window. Done here
--- rather than in a workspace.special_active hook so it runs after Hyprland's own
--- refocus on toggle.
+-- Claude scratchpad: special:claude is only a hiding place, never shown.
+-- Showing = move the window to the current workspace and pin it, so it floats
+-- over every workspace while everything underneath stays clickable.
+-- Hiding = unpin and park it back on special:claude.
 hl.bind(v.mainMod .. " + I", function()
-	hl.dispatch(hl.dsp.workspace.toggle_special("claude"))
-	local sws = hl.get_active_special_workspace()
-	if sws and sws.name == "special:claude" then
-		hl.dispatch(hl.dsp.focus({ window = "class:^(" .. v.claude_class .. ")$" }))
+	local sel = "class:^(" .. v.claude_class .. ")$"
+	local win = hl.get_window(sel)
+
+	if not win then
+		hl.dispatch(hl.dsp.exec_cmd(v.claude_cmd))
+		return
+	end
+
+	local hidden = win.workspace and win.workspace.name == "special:claude"
+	if hidden then
+		hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace(), follow = false, window = sel }))
+		if not win.pinned then
+			hl.dispatch(hl.dsp.window.pin({ window = sel }))
+		end
+		hl.dispatch(hl.dsp.focus({ window = sel }))
+	else
+		-- pinned windows can't be moved between workspaces, so unpin first
+		if win.pinned then
+			hl.dispatch(hl.dsp.window.pin({ window = sel }))
+		end
+		hl.dispatch(hl.dsp.window.move({ workspace = "special:claude", follow = false, window = sel }))
 	end
 end)
 hl.bind(v.mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("dms ipc call widget toggle claudeCodeUsage"))
@@ -96,8 +114,8 @@ for i = 1, 10 do
 end
 
 -- Scratchpad
-hl.bind(v.mainMod .. " + space",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(v.mainMod .. " + SHIFT + space", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(v.mainMod .. " + space",         hl.dsp.workspace.toggle_special("special"))
+hl.bind(v.mainMod .. " + SHIFT + space", hl.dsp.window.move({ workspace = "special:special" }))
 
 -- Scroll through existing workspaces with v.mainMod + scroll
 hl.bind(v.mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

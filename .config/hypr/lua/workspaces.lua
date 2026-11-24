@@ -11,7 +11,7 @@ local workspaces = {
 	["8"] = "scrolling",
 	["9"] = "scrolling",
 	["10"] = "scrolling",
-	["special:magic"] = "master",
+	["special:special"] = "master",
 }
 
 -- workspace layouts
@@ -20,14 +20,14 @@ for ws, layout in pairs(workspaces) do
 end
 
 -- Center windows on workspace 10
-hl.on("workspace.active", function(ws)
-	if ws.id == 10 then
-		hl.config({ scrolling = { focus_fit_method = 0 }})
-	else
-		hl.config({ scrolling = { focus_fit_method = 1 }})
-	end
-end)
+-- hl.on("workspace.active", function(ws)
+-- 	if ws.id == 10 then
+-- 		hl.config({ scrolling = { focus_fit_method = 0 }})
+-- 	else
+-- 	end
+-- end)
 
+hl.config({ scrolling = { focus_fit_method = 1 }})
 
 
 local function layout_bindings(actions)
