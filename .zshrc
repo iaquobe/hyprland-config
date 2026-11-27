@@ -106,6 +106,8 @@ t() {
 alias tw="t fluxcom work"
 alias tm="t thesis master"
 
+alias run-opencode='docker run -it --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SAIA_API_KEY="$(cat ~/.gwdg-api-key)" -v "$PWD":/workspace -w /workspace opencode-sandbox'
+
 # Shell integrations
 eval "$(fzf --zsh)"
 

@@ -24,6 +24,7 @@ hl.monitor({ output = "",      mode = "preferred", position = "auto-left", scale
 hl.on("hyprland.start", function()
     hl.exec_cmd("[workspace special:claude silent] " .. v.claude_cmd)
     hl.exec_cmd("[workspace special:special silent] " .. v.music_cmd)
+    hl.exec_cmd("[workspace 10] " .. v.mail_cmd)
 end)
 
 
@@ -134,6 +135,17 @@ hl.config({
 		follow_min_visible = 1,
 		column_width = 0.50,
 		wrap_focus = true,
+	},
+})
+
+----------------
+----  BINDS ----
+----------------
+
+hl.config({
+	binds = {
+		-- Let pinned windows (e.g. the SUPER+I Claude sidebar) go fullscreen
+		allow_pin_fullscreen = true,
 	},
 })
 

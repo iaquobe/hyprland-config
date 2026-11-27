@@ -358,7 +358,7 @@
         },
         {
           "id": "network_speed_monitor",
-          "enabled": true,
+          "enabled": false,
           "compactMode": true
         },
         {
