@@ -45,7 +45,12 @@ for _, app in ipairs(communication_apps) do
 	})
 end
 
-
+-- Thunderbird always opens on workspace 10
+hl.window_rule({
+		name  = "thunderbird-workspace",
+		match = { class = "^(net\\.thunderbird\\.Thunderbird|thunderbird)$" },
+		workspace = "10",
+})
 
 hl.window_rule({
 		match = {class="org.pwmt.zathura"},
