@@ -19,6 +19,8 @@ vim.lsp.config("rust_analyzer", {
 vim.lsp.config("tinymist", {
 	settings = {
 		formatterMode = "typstyle",
+		formatterPrintWidth = 80,
+    formatterProseWrap = true,
 		exportPdf = "onSave",
 		semanticTokens = "disable",
 		root = 'main.typ',

@@ -75,6 +75,8 @@ map("n", "<leader>dn", '<cmd> DapStepOver <CR>', { desc="debug step over"})
 
 map("n", "<leader>ca", '<cmd>lua vim.lsp.buf.code_action()<CR>', { desc = "LSP: Code Action" })
 
+map("n", "<leader>gw", "<cmd>FzfLua git_worktrees<cr>", { desc = "Git worktrees" })
+
 
 -- Cycle the first checkbox on the line: [ ] -> [-] -> [x] -> [ ]
 local next_state = { [" "] = "-", ["-"] = "x", ["x"] = " ", ["X"] = " " }

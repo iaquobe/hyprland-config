@@ -42,6 +42,7 @@ for _, app in ipairs(communication_apps) do
 	hl.window_rule({
 			match = app,
 			scrolling_width = 0.8,
+			workspace = "10",
 	})
 end
 

@@ -45,6 +45,24 @@ hl.bind(v.mainMod .. " + I", function()
 		if not win.pinned then
 			hl.dispatch(hl.dsp.window.pin({ window = sel }))
 		end
+
+		-- Fit to the right quarter of the monitor it's now shown on
+		-- (window-rule geometry is only applied once at spawn).
+		local mon = hl.get_active_monitor()
+		if mon then
+			local pad = 12
+			local scale = mon.scale or 1
+			local mw, mh = mon.width / scale, mon.height / scale
+			if mon.transform and mon.transform % 2 == 1 then
+				mw, mh = mh, mw -- rotated 90/270
+			end
+			local w = math.floor(mw * 0.25 - pad * 4)
+			local h = math.floor(mh - pad * 4)
+			local x = math.floor(mon.x + mw * 0.75)
+			local y = math.floor(mon.y + pad * 3)
+			hl.dispatch(hl.dsp.window.resize({ x = w, y = h, window = sel }))
+			hl.dispatch(hl.dsp.window.move({ x = x, y = y, window = sel }))
+		end
 		hl.dispatch(hl.dsp.focus({ window = sel }))
 	else
 		-- pinned windows can't be moved between workspaces, so unpin first
