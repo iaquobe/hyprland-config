@@ -3,12 +3,6 @@ set font "monospace normal 16"
 # Allow recolor
 set recolor 'false'
 
-# Don't allow original hue when recoloring
-set recolor-keephue 'true'
-
-# Don't keep original image colors while recoloring
-set recolor-reverse-video 'false'
-
 # Command line completion entries
 set completion-fg '#654735'
 set completion-bg '#f5edca'
@@ -50,10 +44,6 @@ set statusbar-bg '#f5edca'
 # set highlight-active-color '#ffcc80'
 # set highlight-fg '#000000'
 
-# Represent light/dark colors in recoloring mode
-set recolor-lightcolor rgba(0,0,0,0)
-set recolor-darkcolor '#654735'
-
 # 'Loading...' text
 set render-loading-fg '#654735'
 set render-loading-bg '#f5edca'
@@ -61,4 +51,3 @@ set render-loading-bg '#f5edca'
 
 set selection-clipboard 'clipboard'
 set window-title-basename true
-set statusbar-basename true

@@ -88,7 +88,7 @@ cd "$ARTIST/$ALBUM"
 ### Download
 ################################################################################
 yt-dlp -t mp3 \
-	--js-runtime "deno:~/.deno/bin/deno"\
+	--js-runtimes "deno:$HOME/.deno/bin/deno"\
 	${COVER:-"--write-thumbnail"} \
 	"${OUTPUT_FORMAT[@]}" \
 	"$URL" 
@@ -103,12 +103,14 @@ if [[ "$COVER" =~ ^https?:// ]]; then
 	COVER="img"
 fi
 
+
 magick ${COVER:-"*.webp"} \
     -gravity center \
     -crop "%[fx:min(w,h)]x%[fx:min(w,h)]+0+0" +repage \
     -resize 256x256 \
     cover.jpg
-rm *webp img
+[[ -f cover-0.jpg ]] && mv "cover-0.jpg" "cover.jpg"
+rm *webp img cover-[0-9]*.jpg
 
 
 ################################################################################
@@ -155,3 +157,7 @@ eyeD3 --add-image cover.jpg:FRONT_COVER \
 	--to-v2.3 \
 	*.mp3
 fi
+
+
+
+

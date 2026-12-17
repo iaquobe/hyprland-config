@@ -8,8 +8,7 @@ local v = require "lua.variables"
 hl.bind(v.mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("dms ipc call lock lock"))
 hl.bind(v.mainMod .. " + Q", hl.dsp.exec_cmd("dms ipc call powermenu open"))
 hl.bind(v.mainMod .. " + C", hl.dsp.window.close())
-
-
+hl.bind(v.mainMod .. "+ SHIFT + C", hl.dsp.window.kill())
 
 hl.bind(v.mainMod .. " + O", hl.dsp.exec_cmd("dms ipc call control-center toggle"))
 hl.bind(v.mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("dms ipc call dash toggle overview"))

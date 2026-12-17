@@ -108,6 +108,80 @@
           "hyprland": {}
         }
       }
+    },
+    {
+      "id": "auto_100ececa",
+      "name": "",
+      "outputs": {
+        "eDP-1": {
+          "mode": "2880x1920@120.000",
+          "position": {
+            "x": 3440,
+            "y": 0
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {}
+        },
+        "DP-10": {
+          "mode": "2560x1440@59.951",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {}
+        }
+      }
+    },
+    {
+      "id": "auto_d8c94dc3",
+      "name": "",
+      "outputs": {
+        "eDP-1": {
+          "mode": "2880x1920@120.000",
+          "position": {
+            "x": 5120,
+            "y": 1440
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {}
+        },
+        "DP-10": {
+          "mode": "2560x1440@59.951",
+          "position": {
+            "x": 7040,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": true,
+          "hyprland": {}
+        },
+        "DP-14": {
+          "mode": "2560x1440@59.951",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {
+            "disabled": false
+          }
+        }
+      }
     }
   ]
 }

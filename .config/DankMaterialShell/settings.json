@@ -439,7 +439,7 @@
       "shadowIntensity": 0,
       "widgetOutlineEnabled": false,
       "shadowOpacity": 60,
-      "hoverPopouts": true,
+      "hoverPopouts": false,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
       "hoverPopoutDelay": 150,
@@ -925,6 +925,6 @@
   "iconThemeLight": "Gruvbox-Plus-Light",
   "appLauncherGridColumns": 8,
   "appDrawerSectionViewModes": {
-    "apps": "list"
+    "apps": "tile"
   }
 }

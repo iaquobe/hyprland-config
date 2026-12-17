@@ -66,7 +66,7 @@ chpwd() {
     fi
 }
 
-zathura() {
+z() {
 	nohup zathura "$@" > /dev/null 2>&1 & disown
 }
 
@@ -78,7 +78,6 @@ sxiv() {
 alias rm=trash
 alias ls='lsd'
 alias vim='nvim'
-alias z='zathura'
 alias lgit='lazygit'
 alias claude='srt claude'
 
@@ -97,14 +96,29 @@ t() {
   fi
   tmux new-session -d -s $name -n nvim 'nvim'
   tmux new-window  -t $name -n lgit   'lazygit'
-  tmux new-window  -t $name -n claude 'claude'
+  tmux new-window  -t $name -n claude 'srt claude'
   tmux new-window  -t $name -n zsh
   tmux select-window -t $name:nvim
   exec tmux attach -t $name
 }
 
+tm() {
+	local root="$HOME/Courses/Master/thesis"
+	local name="master"
+
+	cd "$root" || return
+	if tmux has-session -t "$name" 2>/dev/null; then
+		exec tmux attach -t "$name"
+	fi
+	tmux new-session -d -s "$name" -n nvim -c "$root" 'nvim'
+	tmux new-window  -t "$name" -n lgit   -c "$root/main" 'lazygit'
+	tmux new-window  -t "$name" -n claude -c "$root" 'srt claude remote-control --spawn worktree'
+	tmux new-window  -t "$name" -n zsh    -c "$root"
+	tmux select-window -t "$name:nvim"
+	exec tmux attach -t "$name"
+}
+
 alias tw="t fluxcom work"
-alias tm="t thesis master"
 
 alias run-opencode='docker run -it --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SAIA_API_KEY="$(cat ~/.gwdg-api-key)" -v "$PWD":/workspace -w /workspace opencode-sandbox'
 
