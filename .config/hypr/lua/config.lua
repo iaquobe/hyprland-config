@@ -203,5 +203,16 @@ hl.gesture({
 hl.gesture({
 	fingers = 3,
 	direction = "horizontal",
-	action = "scroll_move"
+	action = "scroll_move",
+	scale = 5, -- swipe speed multiplier (0.1–10)
+})
+
+-- free scrolling: don't snap the view (or cursor) to windows after a swipe
+hl.config({
+	gestures = {
+		scrolling = {
+			move_snap_to_grid = false,
+			move_snap_cursor = false,
+		},
+	},
 })

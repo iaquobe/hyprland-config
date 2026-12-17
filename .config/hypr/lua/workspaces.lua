@@ -27,7 +27,7 @@ end
 -- 	end
 -- end)
 
-hl.config({ scrolling = { focus_fit_method = 1 }})
+hl.config({ scrolling = { focus_fit_method = 1, follow_focus = false }})
 
 
 local function layout_bindings(actions)
